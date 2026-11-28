@@ -13,6 +13,19 @@
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     main { width: min(900px, 92vw); text-align: center; }
+    .visitors {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 9px; margin-bottom: 54px;
+    }
+    .visitors-label {
+      color: #777; font-size: 10px; letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .counterapi {
+      min-height: 28px; display: flex; justify-content: center;
+      align-items: center; color: #b8b8b8; font-size: 18px;
+      font-weight: 400; letter-spacing: .12em;
+    }
     .label {
       color: #888; font-size: 12px; letter-spacing: .38em;
       text-transform: uppercase; margin-bottom: 34px;
@@ -38,11 +51,17 @@
     @media (max-width: 480px) {
       .timer { gap: 5px; }
       .name { letter-spacing: .12em; font-size: 9px; }
+      .visitors { margin-bottom: 44px; }
     }
   </style>
+  <script async src="https://counterapi.com/c.js"></script>
 </head>
 <body>
   <main>
+    <section class="visitors" aria-label="Website visitor count">
+      <div class="visitors-label">People who visited this site</div>
+      <div class="counterapi" ns="nando-countdown-2027" action="view" key="total-visitors" noIcon="true" noCss="true" color="#b8b8b8" bg="transparent" label="VISITS" noLink="true"></div>
+    </section>
     <div class="label">The countdown</div>
     <div class="timer" aria-live="off">
       <div class="unit"><div class="number" id="days">00</div><div class="name">Days</div></div>
